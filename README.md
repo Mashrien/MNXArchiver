@@ -14,7 +14,13 @@ see **[mnx-cli](https://github.com/Mashrien/mnx-cli)**.
 
 ## Downloads and installation
 
-Version 2.1.2 adds the paged MNX 0.1.8 browser, an expanded About dialog with
+Version 2.1.3 adds offset-aware archive signatures, explicit empty folders and
+per-archive editing capabilities for format providers. Packaged Linux plugins
+can now be installed in `/usr/lib/mnxarchiver/plugins/`. The
+[Xbox Scarlett plugin](https://github.com/Mashrien/ext.format.xbox-scarlett)
+uses these features for RPF9 archives and XVD/XVC disk images.
+
+Version 2.1.2 added the paged MNX 0.1.8 browser, an expanded About dialog with
 provider versions and plugin reload, and a bounded Debug Window under Help.
 The current folder and its parent stay warm; the last-visited folder is retained
 when the optional history budget permits. This requires MNXFile 1.4.0
