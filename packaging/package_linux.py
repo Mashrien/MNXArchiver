@@ -131,7 +131,7 @@ def prepare_portable(repository, source, root, config, version, epoch, source_co
         executable = './mnx --help' if component == 'cli' else './mnx-gui --list-backends'
         notes += '\nExample with engine and client bundles extracted beside one another.\n'
         notes += 'From this extracted client directory:\n'
-        notes += '  export MNXFILE_NATIVE_LIBRARY="$PWD/../mnxfile-1.2.0-alpha.3-linux-x64/libmnxfile.so.1"\n'
+        notes += '  export MNXFILE_NATIVE_LIBRARY="$PWD/../mnxfile-1.4.0-linux-x64/libmnxfile.so.1"\n'
         notes += '  ' + executable + '\n'
         notes += 'Replace the engine directory version if using another compatible release.\n'
     notes += '\nSource: ' + config['url'] + '\nSource commit: ' + source_commit + '\n'
@@ -179,6 +179,8 @@ def deb_dependencies(component):
     dependencies = ['libc6 (>= 2.39)', 'libgcc-s1', 'zlib1g', 'libssl3t64 (>= 3.0) | libssl3 (>= 3.0)']
     if component != 'engine':
         dependencies += ['mnxfile-abi-1', 'mnxfile-protocol-1']
+        if component == 'gui':
+            dependencies.append('mnxfile (>= 1.4.0)')
     if component == 'gui':
         dependencies += [
             'libgtk-3-0t64 (>= 3.24) | libgtk-3-0 (>= 3.24) | libgtk-4-1 (>= 4.12)',
@@ -235,6 +237,8 @@ def build_rpm(stage, output_directory, work, config, version, environment, relea
     requirements = ['glibc >= 2.39', 'openssl-libs >= 3.0', 'libcrypto.so.3()(64bit)', 'libssl.so.3()(64bit)', 'zlib', 'libgcc']
     if component != 'engine':
         requirements += ['libmnxfile.so.1()(64bit)', 'mnxfile-abi = 1', 'mnxfile-protocol = 1']
+        if component == 'gui':
+            requirements.append('mnxfile >= 1.4.0')
     if component == 'gui':
         requirements += ['(gtk3 >= 3.24 or gtk4 >= 4.12)', 'fontconfig', 'freetype', 'desktop-file-utils', 'shared-mime-info']
     spec = f'''%global debug_package %{{nil}}

@@ -1,6 +1,11 @@
 using Mash.GUI.MNXArchiver;
 using Mash.GUI.MNXArchiver.Plugins;
 
+if (args.Length == 3 && args[0] == "--check-signature-ranges") {
+    SignatureRangeChecks.Run(args[1], args[2]);
+    return;
+    }
+
 if (args.Length == 2 && args[0] == "--check-windows-signatures") {
     WindowsLoaderChecks.CheckSignatures(args[1]);
     return;
