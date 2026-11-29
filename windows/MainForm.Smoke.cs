@@ -41,10 +41,15 @@ public sealed partial class MainForm {
         int previousNameWidth = nameColumn.Width;
         int searchWidth = searchText.Width;
         Size previous = Size;
-        Size = new Size(1380, 860);
+        // A service desktop may have a 1024px virtual monitor. Give the test
+        // window an explicit tracking limit so Windows allows the resize.
+        Size originalMaximum = MaximumSize;
+        Size expanded = new Size(Math.Max(previous.Width + 280, 1380), Math.Max(previous.Height, 860));
+        MaximumSize = expanded;
+        Size = expanded;
         await Task.Delay(80);
         Require(currentPath.Width > pathWidth && searchText.Width == searchWidth && browserSplit.SplitterDistance == initialFolderPaneWidth,
-            "Resizing must grow the path field and preserve the search and folder pane widths.");
+            $"Resize {previous} to {Size} (requested {expanded}): path {pathWidth}->{currentPath.Width}, search {searchWidth}->{searchText.Width}, tree {initialFolderPaneWidth}->{browserSplit.SplitterDistance}.");
         Require(nameColumn.Width > previousNameWidth, "The Name column must absorb spare width when the file list grows.");
         int expandedNameWidth = nameColumn.Width;
         nameColumn.Width = previousNameWidth;
@@ -58,6 +63,7 @@ public sealed partial class MainForm {
         Require(browserSplit.Width > 1000 && fileList.Width > 500 && folderTree.Width > 180, "Docking did not resize the browser.");
         SaveScreenshot(Path.Combine(directory, "02-resized.png"));
         Size = previous;
+        MaximumSize = originalMaximum;
         evidence.Add("PASS: populated designer layout, 22.5% initial folder pane, expanding path field, stable search width, protected MWin status container, embedded icons");
         Point initialPosition = Location;
         ReadPlatformWindowPosition(ref initialPosition);
