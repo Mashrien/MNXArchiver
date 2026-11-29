@@ -7,6 +7,9 @@ namespace Mash.GUI.MNXArchiver.Plugins;
 internal sealed class OpenedModuleArchive {
     private readonly NativeArchiveModule _module;
     private readonly PluginFormatVersion _version;
+    private readonly HashSet<Guid> _explicitFolders = new();
+    private readonly PluginActions _availableActions;
+    internal bool HasFolderRecord(Guid id) => _explicitFolders.Contains(id);
     internal string Path { get; }
     internal PluginFormat Format => _module.Format;
     internal string FormatVersion => _version.Version;
@@ -14,13 +17,14 @@ internal sealed class OpenedModuleArchive {
 
     private OpenedModuleArchive(NativeArchiveModule module, PluginFormatVersion version, string path, PluginResponse result) {
         _module = module;
-        _version = version;
+        _version = result.ArchiveVersion == null ? version : module.Format.Versions.Single(v => v.Version == result.ArchiveVersion);
+        _availableActions = _version.Actions & (result.AvailableActions ?? _version.Actions);
         Path = path;
         PluginEntry[] files = result.Entries ?? throw new InvalidDataException("The module did not return an archive listing.");
         Browser = BuildBrowser(path, files);
         }
 
-    private static ArchiveBrowser BuildBrowser(string archivePath, PluginEntry[] files) {
+    private ArchiveBrowser BuildBrowser(string archivePath, PluginEntry[] files) {
         if (files.Length > PluginProtocol.MaxEntries) {
             throw new InvalidDataException("The archive listing has too many entries.");
             }
@@ -31,6 +35,13 @@ internal sealed class OpenedModuleArchive {
                 throw new InvalidDataException("The module returned an invalid entry.");
                 }
             ValidateEntryPath(file.Path);
+            if (file.IsDirectory) {
+                if (file.Size != 0 || !_explicitFolders.Add(EntryId(file.Path))) {
+                    throw new InvalidDataException("Invalid directory record: " + file.Path);
+                    }
+                AddFolderAncestors(entries, file.Path);
+                continue;
+                }
             string parent = ParentPath(file.Path);
             ArchiveBrowser.Entry entry = new ArchiveBrowser.Entry(EntryId(file.Path), EntryId(parent),
                 System.IO.Path.GetFileName(file.Path), false, (ulong)file.Size, DateTime.MinValue);
@@ -98,7 +109,7 @@ internal sealed class OpenedModuleArchive {
             }
         }
 
-    internal bool Supports(PluginActions action) => (_version.Actions & action) == action;
+    internal bool Supports(PluginActions action) => (_availableActions & action) == action;
 
     internal static OpenedModuleArchive Open(PluginMatch match, string path, CancellationToken cancellation = default) {
         path = System.IO.Path.GetFullPath(path);
@@ -148,6 +159,9 @@ internal sealed class OpenedModuleArchive {
                 }
             ArchiveBrowser.Entry entry = Browser.Get(id);
             if (entry.IsDirectory) {
+                if (HasFolderRecord(id)) {
+                    paths.Add(Browser.PathOf(id).TrimStart('/'));
+                    }
                 foreach (ArchiveBrowser.Entry child in Browser.Children(id)) {
                     pending.Push(child.Id);
                     }

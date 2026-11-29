@@ -37,14 +37,21 @@ public sealed partial class MainForm {
         Require(pathLabel.Width >= TextRenderer.MeasureText(pathLabel.Text, pathLabel.Font).Width
             && searchLabel.Width >= TextRenderer.MeasureText(searchLabel.Text, searchLabel.Font).Width,
             "Path and Search labels must fit their complete text.");
+        // Exercise the same layout transition on desktops with small virtual
+        // monitors. The metadata columns still retain their designer widths.
+        Size previous = Size;
+        int originalNameMinimum = _minimumNameColumnWidth;
+        nameColumn.Width = 80;
+        Size = MinimumSize;
+        await Task.Delay(80);
         int pathWidth = currentPath.Width;
         int previousNameWidth = nameColumn.Width;
         int searchWidth = searchText.Width;
-        Size previous = Size;
-        Size = new Size(1380, 860);
+        Size expanded = new Size(1380, 860);
+        Size = expanded;
         await Task.Delay(80);
         Require(currentPath.Width > pathWidth && searchText.Width == searchWidth && browserSplit.SplitterDistance == initialFolderPaneWidth,
-            "Resizing must grow the path field and preserve the search and folder pane widths.");
+            $"Resize {previous} to {Size} (requested {expanded}): path {pathWidth}->{currentPath.Width}, search {searchWidth}->{searchText.Width}, tree {initialFolderPaneWidth}->{browserSplit.SplitterDistance}.");
         Require(nameColumn.Width > previousNameWidth, "The Name column must absorb spare width when the file list grows.");
         int expandedNameWidth = nameColumn.Width;
         nameColumn.Width = previousNameWidth;
@@ -58,6 +65,7 @@ public sealed partial class MainForm {
         Require(browserSplit.Width > 1000 && fileList.Width > 500 && folderTree.Width > 180, "Docking did not resize the browser.");
         SaveScreenshot(Path.Combine(directory, "02-resized.png"));
         Size = previous;
+        nameColumn.Width = originalNameMinimum;
         evidence.Add("PASS: populated designer layout, 22.5% initial folder pane, expanding path field, stable search width, protected MWin status container, embedded icons");
         Point initialPosition = Location;
         ReadPlatformWindowPosition(ref initialPosition);

@@ -14,11 +14,18 @@ internal enum PluginActions : uint {
     StreamEntry = 1 << 6,
     }
 
-internal sealed record PluginFormatVersion(string Version, string MagicHex, PluginActions Actions);
+[Flags]
+internal enum MagicFlags : byte {
+    None          = 0,
+    ExplicitRange = 1 << 0,
+    }
+
+internal sealed record PluginFormatVersion(string Version, string MagicHex, PluginActions Actions,
+    MagicFlags MagicFlags = MagicFlags.None, int MagicOffset = 0, int MagicSize = 0);
 internal sealed record PluginFormat(string Id, string Name, string Version, string MinHostVersion, string MaxHostVersion,
     string[] Extensions, PluginFormatVersion[] Versions, string CurrentVersion);
-internal sealed record PluginEntry(string Path, long Size);
-internal sealed record PluginOutput(string EntryPath, string Destination);
+internal sealed record PluginEntry(string Path, long Size, bool IsDirectory = false);
+internal sealed record PluginOutput(string EntryPath, string Destination, bool IsDirectory = false);
 
 internal sealed record PluginRequest {
     public string Operation { get; init; } = "";
@@ -41,6 +48,8 @@ internal sealed record PluginResponse {
     public bool Cancelled { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public int? BytesRead { get; init; }
+    public PluginActions? AvailableActions { get; init; }
+    public string? ArchiveVersion { get; init; }
     public PluginFormat? Format { get; init; }
     public PluginEntry[]? Entries { get; init; }
     }

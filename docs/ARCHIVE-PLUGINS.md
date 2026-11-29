@@ -149,3 +149,18 @@ Advertise `MNX_PLUGIN_STREAM_ENTRY` and export `mnx_plugin_open_entry_stream`,
 Validate the entry path and listed size when opening the stream. Keep the opened
 archive and entry mapping for subsequent reads. The host serializes calls per
 handle and closes each stream after playback.
+
+Since MNXArchiver 2.1.3 a version descriptor can opt into explicit signature ranges.
+Set `magicFlags` bit 0 (value 1), `magicOffset` (0 through 4096) and `magicSize`
+(the number of decoded signature bytes, 1 through 64). Omit the fields to match
+the entire signature at byte zero. Xbox virtual disks use `6D7366742D787664`,
+offset 512, size 8. The host reads only the declared prefix
+and a provider must still validate the full format before opening it.
+
+An open/create/edit response may return `archiveVersion` (one of its declared
+versions) and `availableActions` to restrict editing on an individual archive.
+An entry with `isDirectory: true` and zero size preserves an explicit directory,
+including an empty one. The host passes these explicitly listed directories to
+extract and delete. Older modules can continue listing files alone.
+
+Linux packages can install modules in `/usr/lib/mnxarchiver/plugins/`. A copy in the user plugin folder with the same filename takes precedence.

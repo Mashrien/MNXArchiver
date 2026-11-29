@@ -42,6 +42,9 @@ internal sealed class PluginExtraction {
                     outputs.Add(new PluginOutput(browser.PathOf(current.Entry.Id).TrimStart('/'), current.Output));
                     continue;
                     }
+                if (archive.HasFolderRecord(current.Entry.Id)) {
+                    outputs.Add(new PluginOutput(browser.PathOf(current.Entry.Id).TrimStart('/'), current.Output, true));
+                    }
                 foreach (ArchiveBrowser.Entry child in browser.Children(current.Entry.Id)) {
                     ValidateDestinationName(child.Name);
                     pending.Push((child, Path.Combine(current.Output, child.Name)));
@@ -80,7 +83,10 @@ internal sealed class PluginExtraction {
             catch (DirectoryNotFoundException) {
                 continue;
                 }
-            if ((attributes & (FileAttributes.Directory | FileAttributes.ReparsePoint)) != 0) {
+            if (output.IsDirectory && (attributes & (FileAttributes.Directory | FileAttributes.ReparsePoint)) == FileAttributes.Directory) {
+                continue;
+                }
+            if (output.IsDirectory || (attributes & (FileAttributes.Directory | FileAttributes.ReparsePoint)) != 0) {
                 throw new IOException("A folder or link conflicts with this extraction destination: " + output.Destination);
                 }
             existing.Add(output.Destination);

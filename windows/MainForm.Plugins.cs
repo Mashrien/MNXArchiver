@@ -78,7 +78,7 @@ public sealed partial class MainForm {
             Title = "Create " + module.Format.Name + " archive",
             DefaultExt = extension.TrimStart('.'),
             AddExtension = true,
-            Filter = module.Format.Name + " archive|*" + extension,
+            Filter = module.Format.Name + " archive|" + string.Join(";", module.Format.Extensions.Select(suffix => "*" + suffix)),
             OverwritePrompt = false,
             };
         if (chooser.ShowDialog(this) != DialogResult.OK) {

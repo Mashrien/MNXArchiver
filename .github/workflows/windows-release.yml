@@ -1,0 +1,39 @@
+name: Windows release build
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  win-x64:
+    runs-on: windows-2022
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        with:
+          dotnet-version: 10.0.x
+      - name: Build and exercise the Windows GUI
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $env:MNXBuildNumber = (Get-Content BuildNumber.txt).Trim()
+          $env:MNXPackageFeed = Join-Path $env:RUNNER_TEMP 'feed'
+          $env:MNXReleaseRoot = Join-Path $env:RUNNER_TEMP 'gui'
+          gh release download v1.4.0 -R Mashrien/MNXFile -p Mash.MNXFile.Client.1.4.0.nupkg -p mnxfile-1.4.0-win-x64.zip -D $env:MNXPackageFeed
+          foreach ($entry in @{
+              'Mash.MNXFile.Client.1.4.0.nupkg' = '1ca65bf31c273e2f86d5c93c6fe3282f0160fac86e50aaff401dc45e6eab1c96'
+              'mnxfile-1.4.0-win-x64.zip' = 'ecb1814fb5e9e714b1eecba81cb22ab78e18c51702aedad31cc9be831ec07b9d'
+          }.GetEnumerator()) {
+              if ((Get-FileHash (Join-Path $env:MNXPackageFeed $entry.Key)).Hash -ne $entry.Value) {
+                  throw "Release dependency checksum mismatch for $($entry.Key)"
+              }
+          }
+          Expand-Archive "$env:MNXPackageFeed/mnxfile-1.4.0-win-x64.zip" $env:MNXPackageFeed
+          $env:MNXFILE_NATIVE_LIBRARY = "$env:MNXPackageFeed/mnxfile-1.4.0-win-x64/MNXFile.Native.dll"
+          ./build.ps1 -Test
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gui-win-x64
+          path: ${{ runner.temp }}/gui/win-x64/
+          if-no-files-found: error

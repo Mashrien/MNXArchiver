@@ -40,18 +40,27 @@ internal sealed class PluginCatalog {
                 }
             root = Path.Combine(profile, ".config");
             }
-        return Discover(Path.Combine(root, "mnxarchiver", "plugins"));
+        string userDirectory = Path.Combine(root, "mnxarchiver", "plugins");
+        return Discover(userDirectory, OperatingSystem.IsLinux() ? "/usr/lib/mnxarchiver/plugins" : null);
         }
 
-    internal static PluginCatalog Discover(string directory) {
+    internal static PluginCatalog Discover(string directory, string? systemDirectory = null) {
         directory = Path.GetFullPath(directory);
         List<NativeArchiveModule> modules = new List<NativeArchiveModule>();
         List<NativeImageProvider> imageProviders = new List<NativeImageProvider>();
         List<NativeVideoProvider> videoProviders = new List<NativeVideoProvider>();
         List<string> issues = new List<string>();
         try {
-            if (Directory.Exists(directory)) {
-                foreach (string path in ExtensionFiles(directory)) {
+            // A user's copy takes precedence over the packaged module of the same name.
+            HashSet<string> names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string? searchDirectory in new[] { directory, systemDirectory }) {
+                if (searchDirectory == null || !Directory.Exists(searchDirectory)) {
+                    continue;
+                    }
+                foreach (string path in ExtensionFiles(searchDirectory)) {
+                    if (!names.Add(Path.GetFileName(path))) {
+                        continue;
+                        }
                     try {
                         LoadExtension(path, modules, imageProviders, videoProviders);
                         DebugLog.Write("Plugin loaded: " + Path.GetFileName(path), LogType.Init | LogType.Parse);
