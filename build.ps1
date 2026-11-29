@@ -57,7 +57,7 @@ try {
     }
 
     if ($PackagesOnly) { throw '-PackagesOnly applies to MNXFile only.' }
-    Invoke-MNXDotnet publish (Join-Path $mnxRoot 'windows/MNXFile.WinForms.csproj') @mnxOptions -r $Runtime --self-contained true -p:PublishAot=false -p:PublishTrimmed=false -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:CopyOutputSymbolsToPublishDirectory=false -o $mnxOutput
+    Invoke-MNXDotnet publish (Join-Path $mnxRoot 'windows/MNXFile.WinForms.csproj') @mnxOptions -r $Runtime --self-contained true '-p:PublishAot=false' '-p:PublishTrimmed=false' '-p:PublishSingleFile=true' '-p:IncludeNativeLibrariesForSelfExtract=true' '-p:EnableCompressionInSingleFile=true' '-p:CopyOutputSymbolsToPublishDirectory=false' -o $mnxOutput
     Copy-Item (Join-Path $mnxRoot 'src/Icons/LICENSE.txt') (Join-Path $mnxOutput 'MNXFile.Icons.LICENSE.txt')
     [IO.File]::WriteAllText((Join-Path $mnxOutput 'DEPENDENCIES.txt'), "Windows 10 x64 or later. Install MNXFile.Native.dll using MNXFile/scripts/install-runtime.ps1. The .NET runtime is bundled; GTK is not required. This WinForms GUI is self-contained, not NativeAOT.")
     if ($Test) {
