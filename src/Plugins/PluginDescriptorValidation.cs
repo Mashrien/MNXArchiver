@@ -69,12 +69,28 @@ internal static class PluginDescriptorValidation {
                 throw new InvalidDataException("The module declared a duplicate archive version.");
                 }
             ValidateSignature(entry.MagicHex);
-            if (!signatures.Add(entry.MagicHex)) {
+            ValidateSignatureRange(entry);
+            if (!signatures.Add($"{entry.MagicOffset}/{entry.MagicHex}")) {
                 throw new InvalidDataException("The module declared a duplicate archive signature.");
                 }
             }
         if (!versions.Contains(currentVersion)) {
             throw new InvalidDataException("The module's current archive version is not declared.");
+            }
+        }
+
+    private static void ValidateSignatureRange(PluginFormatVersion signature) {
+        if (signature.MagicFlags == MagicFlags.None) {
+            if (signature.MagicOffset != 0 || signature.MagicSize != 0) {
+                throw new InvalidDataException("Set the explicit-range flag to specify a signature offset or size.");
+                }
+            return;
+            }
+        if (signature.MagicFlags != MagicFlags.ExplicitRange) {
+            throw new InvalidDataException("The module uses unknown signature flags.");
+            }
+        if (signature.MagicOffset is < 0 or > 4096 || signature.MagicSize != signature.MagicHex.Length / 2) {
+            throw new InvalidDataException("The signature offset must be 0–4096 and its size must match the supplied bytes.");
             }
         }
 

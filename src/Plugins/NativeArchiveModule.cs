@@ -50,7 +50,7 @@ internal sealed unsafe class NativeArchiveModule {
             }
         Current = Format.Versions.Single(entry => entry.Version == Format.CurrentVersion);
         _signatures = Format.Versions.Select(entry => (entry, Convert.FromHexString(entry.MagicHex))).ToArray();
-        SignatureLength = _signatures.Max(entry => entry.Magic.Length);
+        SignatureLength = _signatures.Max(entry => entry.Version.MagicOffset + entry.Magic.Length);
 
         // The module independently validates both release ranges. Refusing
         // negotiate leaves it unavailable even if its descriptor looked valid.
@@ -60,7 +60,7 @@ internal sealed unsafe class NativeArchiveModule {
     internal PluginMatch? Match(ReadOnlySpan<byte> header) {
         PluginMatch? result = null;
         foreach ((PluginFormatVersion version, byte[] magic) in _signatures) {
-            if (!header.StartsWith(magic)) {
+            if (header.Length < version.MagicOffset || !header[version.MagicOffset..].StartsWith(magic)) {
                 continue;
                 }
             if (result is null || magic.Length > result.SignatureLength) {
