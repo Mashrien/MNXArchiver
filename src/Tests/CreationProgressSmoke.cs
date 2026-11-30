@@ -7,6 +7,7 @@ namespace Mash.GUI.MNXArchiver;
 
 internal static class CreationProgressSmoke {
     internal static void Run(MainWindow host, string work, string screenshots) {
+        CheckTransferRate();
         Console.WriteLine("CHECK: configuration, validation, overwrite and progress ownership");
         string source = Path.Combine(work, "setup.input.with.dots.txt");
         DiskFile.WriteAllBytes(source, Enumerable.Range(0, 2_000_000).Select(i => (byte)(i * 37)).ToArray());
@@ -127,7 +128,8 @@ internal static class CreationProgressSmoke {
 
         Check(invalid, "Invalid output directory is rejected before transfer");
         Check(
-            TransferTracker.PieceCounts(1300, 12_948_000) == "1.3 / 12,948 K Ch.",
+            TransferProgressFields.PieceCount(1300, 12_948_000) == "1.3 K Ch." &&
+            TransferProgressFields.PieceCount(12_948_000, 12_948_000) == "12,948 K Ch.",
             "Piece counters use common K scale with commas"
             );
         using (Archive archive = new Archive()) {
@@ -152,6 +154,16 @@ internal static class CreationProgressSmoke {
 
         // Actual transfers can finish between two timer ticks on an NVMe drive.
         Console.WriteLine("PASS: setup errors, encryption, overwrite Yes/No, conflict preflight, hidden parent and progress layout; live progress observed=" + progressSeen);
+        }
+
+    private static void CheckTransferRate() {
+        TransferRate rate = new TransferRate();
+        Check(rate.Sample(0, 0) is null, "First speed sample waits for elapsed time");
+        Check(rate.Sample(2000, 4000) == 2000, "Warm-up uses elapsed time");
+        Check(rate.Sample(5000, 7000) == 1400, "Reported speed averages five seconds");
+        Check(rate.Sample(6000, 7000) == 1000, "Window boundary can fall between samples");
+        Check(rate.Sample(11001, 7000) == 0, "An idle transfer falls to zero");
+        Check(rate.Sample(11101, 1) is null, "A restarted counter starts a fresh window");
         }
 
     private static void RespondOverwrite(MainWindow host, string[] paths, string output, bool yes, bool expectFailure = false) {

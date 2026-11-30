@@ -47,6 +47,7 @@
     <Compile Include="../src/FileTransfer.cs" Link="Shared/FileTransfer.cs" />
     <Compile Include="../src/ExtractionPlan.cs" Link="Shared/ExtractionPlan.cs" />
     <Compile Include="../src/TransferCancellation.cs" Link="Shared/TransferCancellation.cs" />
+    <Compile Include="../src/TransferProgressFields.cs" Link="Shared/TransferProgressFields.cs" />
     <Compile Include="../src/TransferTracker.cs" Link="Shared/TransferTracker.cs" />
     <Compile Include="../src/Settings/INI_Config.cs" Link="Shared/Settings/INI_Config.cs" />
     <Compile Include="../src/Settings/AppSettings.cs" Link="Shared/Settings/AppSettings.cs" />

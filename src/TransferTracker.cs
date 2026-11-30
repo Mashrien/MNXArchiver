@@ -1,4 +1,3 @@
-using System.Globalization;
 using MNX;
 
 namespace Mash.GUI.MNXArchiver;
@@ -137,21 +136,4 @@ internal sealed class TransferTracker {
         return bytes / _chunkSize + (bytes % _chunkSize == 0 ? 0 : 1);
         }
 
-    internal static string PieceCounts(long done, long total) {
-        double scale = total > 1000 ? 1000 : 1;
-        string format = scale == 1 ? "N0" : "#,##0.###";
-        return (done / scale).ToString(format, CultureInfo.InvariantCulture) + " / " + (total / scale).ToString(format, CultureInfo.InvariantCulture) + (scale == 1 ? " Ch." : " K Ch.");
-        }
-
-    internal static string ByteCounts(long done, long total) {
-        double scale = 1;
-        string[] units = ["B", "KB", "MB", "GB", "TB", "PB", "EB"];
-        int unit = 0;
-        while (total / scale >= 1024 && unit < units.Length - 1) {
-            scale *= 1024;
-            unit++;
-            }
-
-        return (done / scale).ToString("#,##0.##", CultureInfo.InvariantCulture) + " / " + (total / scale).ToString("#,##0.##", CultureInfo.InvariantCulture) + " " + units[unit];
-        }
     }
