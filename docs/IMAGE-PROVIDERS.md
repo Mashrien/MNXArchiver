@@ -25,15 +25,15 @@ The UTF-8 JSON descriptor describes the provider and the host versions it accept
 {
   "id": "webp",
   "name": "WebP",
-  "version": "1.0.2",
+  "version": "2.0.0",
   "minHostVersion": "2.0.0",
-  "maxHostVersion": "2.1.999",
+  "maxHostVersion": "3.0.999",
   "extensions": [".webp"]
 }
 ```
 
-Use a unique ID and declare the extensions you handle. The 2.1 host accepts
-module releases 1.0.0 through 1.0.999 and image provider ABI 1. Two providers
+Use a unique ID and declare the extensions you handle. The 3.0 host accepts
+module releases 1.0.0 through 2.0.999 and image provider ABI 1. Two providers
 cannot claim the same extension.
 
 1. **Inspect** the encoded bytes. Check the format signature and report

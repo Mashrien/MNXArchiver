@@ -85,16 +85,16 @@ The declarations are in [mnx_plugin.h](../plugins/include/mnx_plugin.h). Export 
 2. `describe` returns a `format` object. It does not perform archive I/O and remains available for version diagnostics.
 3. The host checks the module release against its own range, and checks the host release against the module's range. It then calls `negotiate`; the module independently checks both ranges. All archive operations repeat the module-side checks before I/O.
 
-Every request carries `hostVersion`, `minPluginVersion`, and `maxPluginVersion`. The host release is the first three components of its assembly version, excluding the build counter. Ranges are inclusive. The 2.1 host supports module releases **1.0.0–1.0.999**. RPA module 1.0.3 supports host releases **2.0.0–2.1.999**. The archive format versions are independent:
+Every request carries `hostVersion`, `minPluginVersion`, and `maxPluginVersion`. The host release is the first three components of its assembly version, excluding the build counter. Ranges are inclusive. The 3.0 host supports module releases **1.0.0–2.0.999**. RPA module 2.0.0 supports host releases **2.0.0–3.0.999**; earlier stock hosts still reject plugin 2.0 releases through their own version range. The archive format versions are independent:
 
 ```json
 {
   "format": {
     "id": "renpy.rpa",
     "name": "Ren'Py RPA",
-    "version": "1.0.3",
+    "version": "2.0.0",
     "minHostVersion": "2.0.0",
-    "maxHostVersion": "2.1.999",
+    "maxHostVersion": "3.0.999",
     "extensions": [".rpa"],
     "currentVersion": "3.0",
     "versions": [

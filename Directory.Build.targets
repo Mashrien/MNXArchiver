@@ -1,4 +1,8 @@
 <Project>
+  <PropertyGroup Condition="'$(PublishAot)' == 'true' and '$(IlcInstructionSet)' == '' and ('$(RuntimeIdentifier)' == 'linux-x64' or '$(RuntimeIdentifier)' == 'win-x64')">
+    <!-- Deliberate AVX2 baseline; never infer release CPU features from the build host. -->
+    <IlcInstructionSet>x86-64-v3</IlcInstructionSet>
+  </PropertyGroup>
   <!-- Older .NET 10 SDKs default to an ILCompiler with a Brotli bounds-write issue.
        Keep newer installed pack versions when the SDK already selects them. -->
   <Target Name="RequirePatchedMnxGuiIlCompiler" BeforeTargets="ProcessFrameworkReferences" Condition="'$(PublishAot)' == 'true'">

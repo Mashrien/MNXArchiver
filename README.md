@@ -14,7 +14,14 @@ see **[mnx-cli](https://github.com/Mashrien/mnx-cli)**.
 
 ## Downloads and installation
 
-Version 2.1.3 adds offset-aware archive signatures, explicit empty folders and
+Version 3.0.0 accepts native plugin releases **1.0.0 through 2.0.999** while
+retaining native ABI 1. Each plugin must also declare support for host 3.0;
+older plugins limited to host 2.x need their matching updated release.
+Default x64 NativeAOT builds target **x86-64-v3 with OS support for AVX2**,
+without enabling AVX-512. Explicit `IlcInstructionSet` overrides are respected;
+ARM builds and managed builds retain their existing defaults.
+
+Version 2.1.3 added offset-aware archive signatures, explicit empty folders and
 per-archive editing capabilities for format providers. Packaged Linux plugins
 can now be installed in `/usr/lib/mnxarchiver/plugins/`. The
 [Xbox Scarlett plugin](https://github.com/Mashrien/ext.format.xbox-scarlett)

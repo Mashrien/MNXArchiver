@@ -1,6 +1,11 @@
 using Mash.GUI.MNXArchiver;
 using Mash.GUI.MNXArchiver.Plugins;
 
+if (args.Length == 1 && args[0] == "--check-version-ranges") {
+    VersionRangeChecks.Run();
+    return;
+    }
+
 if (args.Length == 3 && args[0] == "--check-signature-ranges") {
     SignatureRangeChecks.Run(args[1], args[2]);
     return;
@@ -46,8 +51,8 @@ NativeArchiveModule module = catalog.Modules.Single();
 Require(module.Format.Id == "renpy.rpa" && module.Format.CurrentVersion == "3.0", "The RPA descriptor did not survive discovery.");
 foreach ((string file, string reason) in new (string, string)[] {
     ("bad-magic.mnxp", "bad-magic.mnxp:"), ("bad-abi.so", "Plugin ABI 2"),
-    ("new-module.so", "Module release 1.1.0"), ("old-module.so", "Module release 0.9.9"),
-    ("new-host-required.so", "requires MNXArchiver 2.2.0"), ("reject-negotiation.so", "refused negotiation"),
+    ("new-module.so", "Module release 2.1.0"), ("old-module.so", "Module release 0.9.9"),
+    ("new-host-required.so", "requires MNXArchiver 3.1.0"), ("reject-negotiation.so", "refused negotiation"),
     ("old-host-only.so", "requires MNXArchiver 2.0.0–2.0.999"),
     }) {
     Require(catalog.Issues.Any(issue => issue.StartsWith(file + ":", StringComparison.Ordinal) && issue.Contains(reason, StringComparison.Ordinal)),

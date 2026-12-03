@@ -9,7 +9,7 @@
 #define MIN_HOST "2.0.0"
 #endif
 #ifndef MAX_HOST
-#define MAX_HOST "2.9.999"
+#define MAX_HOST "3.9.999"
 #endif
 #ifndef ABI
 #define ABI MNX_PLUGIN_ABI_VERSION
