@@ -88,12 +88,12 @@ public sealed partial class MainWindow : IDisposable {
         ConfigureExtractionMenu();
         ConfigurePluginMenu();
         ConfigureDebugWindow();
-        // Set the initial 30/70 split after GTK measures the actual client width.
+        // Set the initial 25/75 split after GTK measures the actual client width.
         // Both panes grow on resize; moving the divider remains under the user's control.
         _split.SizeAllocated += (_, args) => {
             if (!_initialSplitSet && args.Allocation.Width > 500) {
                 _initialSplitSet = true;
-                _split.Position = (int)(args.Allocation.Width * 0.30);
+                _split.Position = (int)(args.Allocation.Width * 0.25);
                 }
             };
         _window.DeleteEvent += (_, args) => {
@@ -346,12 +346,12 @@ public sealed partial class MainWindow : IDisposable {
         foreach (ArchiveBrowser.Entry entry in _browser.Children(folder)) {
             string flags = entry.IsDirectory ? "[   ]" : $"[{(_browser.Compressed ? 'C' : ' ')}{(_browser.Encrypted ? 'E' : ' ')} ]";
             _files.AppendValues(
-                OwnedIcons.Get(entry.IsDirectory ? "folder" : "file", 16),
+                OwnedIcons.Get(FileTypeIcons.Classify(entry.Name, entry.IsDirectory, PluginCatalog.Installed.VideoProviderFor(entry.Name) is not null), 16),
                 entry.Name,
                 entry.IsDirectory ? "" : ArchiveBrowser.HumanSize(entry.Bytes),
                 plugin ? "" : flags,
                 entry.IsDirectory ? "" : entry.Bytes.ToString("N0", CultureInfo.InvariantCulture),
-                plugin && entry.CreatedUtc == default ? "" : entry.CreatedUtc.ToLocalTime().ToString("dd-MM-yyyy", CultureInfo.InvariantCulture),
+                entry.CreatedUtc == default ? "" : entry.CreatedUtc.ToLocalTime().ToString("MM-dd-yyyy", CultureInfo.InvariantCulture),
                 entry.Id.ToString(),
                 entry.IsDirectory,
                 entry.Bytes,

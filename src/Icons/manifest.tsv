@@ -1,0 +1,76 @@
+# Name	Original artwork	Optional badge	Optional symbol
+about	app_ui/help-hint-bulb-idea-icon.png		
+add	app_ui/box-arrow-in.png		
+adobe-other	15457333.png		
+adobe-pdf	5629171.png		pdf
+adobe-psd	15457350.png	6065029.png	
+alert	app_ui/help-faq-icon.png		
+archive	app_ui/zipsoftware_97110.png		
+archive-cab	6067112.png		
+archive-mnx	app_ui/zipsoftware_97110.png		
+archive-other	15458023.png		
+archive-rar	5518207.png		belt
+archive-zip	2570118.png		
+audio-lossless	5972887.png		
+audio-lossy	5974074.png		
+close	app_ui/window-close-icon.png		
+compact	app_ui/zipsoftware_97110.png		inward
+delete	app_ui/trash-full_97145.png		
+disk-apple	15457711.png		
+disk-filesystem	app_ui/harddrive_97105.png	app_ui/linux_97133.png	
+disk-optical	15457544.png		
+disk-proprietary	15457539.png		
+disk-retro	15457622.png		
+disk-virtual	15457848.png	15457333.png	
+executable-linux	app_ui/linux_97133.png	app_ui/media-playback-start-icon.png	
+executable-mac	15457711.png	app_ui/media-playback-start-icon.png	
+executable-windows	app_ui/windowssymbol_97136.png	app_ui/media-playback-start-icon.png	
+extract	app_ui/box-arrow-out.png		
+extract-plain	app_ui/box-arrow-out.png		
+file	5962579.png		
+file-binary	15457848.png		
+file-config	2570568.png		
+folder	app_ui/folder_97099.png		
+folder-add	app_ui/folder_97099.png		down
+folder-delete	app_ui/folder_97099.png		cross
+folder-extract	app_ui/folder_97099.png		up
+help	app_ui/help_97068.png		
+home	app_ui/home_97112.png		
+image-animated	6065029.png		
+image-static	5962620.png		
+info	app_ui/window_97117.png		info
+library-linux	15484396.png	app_ui/linux_97133.png	
+library-windows	15484396.png	app_ui/windowssymbol_97136.png	
+new	app_ui/doc-limepen_97150.png		
+new-folder	app_ui/folder-new-icon.png		
+open	app_ui/folder_97099.png		
+open-plugins	app_ui/vim-session-load-icon.png		
+options	app_ui/vim-session-save-icon.png		
+package-appimage	15459351.png	app_ui/linux_97133.png	
+package-deb	15459351.png		spiral
+package-msi	15459351.png	app_ui/windowssymbol_97136.png	
+package-other	15459351.png		
+package-rpm	15459351.png	6463063.png	
+path	app_ui/edit-rename-textfield-icon.png		
+question	app_ui/help-faq-icon.png		
+quit	app_ui/window_97117.png	app_ui/window-close-icon.png	
+recheck	app_ui/media-playback-start-icon.png		
+resume	app_ui/media-playback-start-icon.png		
+save	app_ui/document-save-floppy-disk-icon.png		
+search	app_ui/zoom-fit-page-icon.png		
+sliders	app_ui/vim-session-save-icon.png		
+source-compiled	15457759.png		
+source-dotnet	15484344.png	app_ui/windowssymbol_97136.png	
+source-script	2570612.png		
+source-web-markup	15484350.png		
+source-web-script	15484364.png		
+source-web-style	2570594.png		
+test	app_ui/zipsoftware_97110.png		check
+text-markup	15463954.png		
+text-office	5518207.png		
+text-plain	4387407.png		
+up	app_ui/arrow-up-double-icon.png		
+video-dvd	15795996.png		
+video-supported	15485046.png		
+video-unsupported	15484999.png		
+warning	app_ui/help-faq-icon.png		

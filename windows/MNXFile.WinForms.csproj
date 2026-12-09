@@ -57,8 +57,8 @@
     <Compile Include="../src/Previews/PreviewData.cs" Link="Shared/Previews/PreviewData.cs" />
     <Compile Include="../src/Previews/VideoPlayback.cs" Link="Shared/Previews/VideoPlayback.cs" />
     <Compile Include="../src/Previews/PreviewPresentation.cs" Link="Shared/Previews/PreviewPresentation.cs" />
-    <EmbeddedResource Include="../src/Icons/Rendered/32/*.png" Link="Resources/Icons/32/%(Filename)%(Extension)" LogicalName="Mash.GUI.MNXArchiver.Icons.32.%(Filename)%(Extension)" />
-    <EmbeddedResource Include="../src/Icons/Rendered/16/*.png" Link="Resources/Icons/16/%(Filename)%(Extension)" LogicalName="Mash.GUI.MNXArchiver.Icons.16.%(Filename)%(Extension)" />
+    <Compile Include="../src/Icons/IconCatalog.cs;../src/Icons/IconNames.cs;../src/Icons/FileTypeIcons.cs" Link="Shared/Icons/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../src/Icons/icons.deflate" LogicalName="Mash.GUI.MNXArchiver.Icons.Catalog" />
     <EmbeddedResource Include="../src/archive.ico" Link="Resources/archive.ico" LogicalName="Mash.GUI.MNXArchiver.archive.ico" />
     <EmbeddedResource Include="../src/Icons/LICENSE.txt" Link="Resources/Icons/LICENSE.txt" LogicalName="Mash.GUI.MNXArchiver.Icons.LICENSE.txt" />
   </ItemGroup>

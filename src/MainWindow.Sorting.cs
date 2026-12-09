@@ -18,7 +18,7 @@ public sealed partial class MainWindow {
     private int CompareRows(ITreeModel model, TreeIter left, TreeIter right, int column) {
         bool leftDirectory = (bool)model.GetValue(left, 7);
         bool rightDirectory = (bool)model.GetValue(right, 7);
-        if (leftDirectory != rightDirectory) {
+        if (_settings.ListFoldersFirst && leftDirectory != rightDirectory) {
             // GTK reverses the comparison for descending order; compensate only
             // for directory grouping so folders stay at the top in either order.
             _files.GetSortColumnId(out int currentColumn, out SortType direction);

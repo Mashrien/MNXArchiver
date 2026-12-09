@@ -22,6 +22,7 @@ internal sealed class AppSettings {
     internal string DirectoryPath { get; }
     internal string ConfigPath => Path.Combine(DirectoryPath, "mnxarchiver.conf");
     internal string KeyPath => Path.Combine(DirectoryPath, ".mnxdefaultkey");
+    internal bool ListFoldersFirst => Flag("Interface", "ListFoldersFirst", true);
     internal AppSettings(string? directory = null) {
         string basePath = OperatingSystem.IsWindows()
             ? Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData)

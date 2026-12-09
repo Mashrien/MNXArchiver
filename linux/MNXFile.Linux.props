@@ -32,8 +32,6 @@
     <PackageReference Include="Mash.MNXFile.Client" Version="1.4.0" />
     <!-- Keep raw XML; compiling .resx images creates Windows resource type descriptors. -->
     <EmbeddedResource Include="$(MNXPortableRoot)/gui/**/*.resx.raw" LogicalName="Mash.GUI.MNXArchiver.%(Filename)" />
-    <EmbeddedResource Include="../src/Icons/Rendered/32/*.png" LogicalName="Mash.GUI.MNXArchiver.Icons.32.%(Filename)%(Extension)" />
-    <EmbeddedResource Include="../src/Icons/Rendered/16/*.png" LogicalName="Mash.GUI.MNXArchiver.Icons.16.%(Filename)%(Extension)" />
     <EmbeddedResource Include="../src/archive.ico" LogicalName="Mash.GUI.MNXArchiver.archive.ico" />
     <!-- The designer property converters and resource lookup inspect these types at runtime. -->
     <TrimmerRootAssembly Include="$(AssemblyName)" />
