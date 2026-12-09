@@ -444,6 +444,11 @@ partial class OptionsForm {
         appearancePanel.WrapContents = false;
         appearancePanel.Controls.Add(opacityRowPanel);
         appearancePanel.Controls.Add(opacityNote);
+        listFoldersFirstCheckBox = new System.Windows.Forms.CheckBox();
+        listFoldersFirstCheckBox.Name = "listFoldersFirstCheckBox";
+        listFoldersFirstCheckBox.Text = "List Folders First";
+        listFoldersFirstCheckBox.AutoSize = true;
+        appearancePanel.Controls.Add(listFoldersFirstCheckBox);
         opacityRowPanel.Name = "opacityRowPanel";
         opacityRowPanel.AutoSize = true;
         opacityRowPanel.WrapContents = false;
@@ -2804,6 +2809,7 @@ partial class OptionsForm {
     private System.Windows.Forms.Label previewGeneralNote = null!;
     private System.Windows.Forms.TabControl optionsTabs = null!;
     private System.Windows.Forms.GroupBox appearanceGroupBox = null!;
+    private System.Windows.Forms.CheckBox listFoldersFirstCheckBox = null!;
     private System.Windows.Forms.FlowLayoutPanel appearancePanel = null!;
     private System.Windows.Forms.FlowLayoutPanel opacityRowPanel = null!;
     private System.Windows.Forms.Label opacityLabel = null!;

@@ -21,6 +21,7 @@ public sealed partial class MainForm {
             _settings = LoadSettings();
             }
         ApplyWindowAppearance();
+        PopulateList();
         _previews = new PreviewManager(this, _settings);
         }
 

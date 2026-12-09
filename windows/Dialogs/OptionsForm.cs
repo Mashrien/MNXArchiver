@@ -18,6 +18,7 @@ public sealed partial class OptionsForm : MnxDialog {
         _settings = settings.Copy();
         _keys = new DefaultKeyStore(_settings);
         ConfigurePlatformOptions();
+        LoadCheckBox(listFoldersFirstCheckBox, "Interface", "ListFoldersFirst", true);
         opacityNumericUpDown.Value = _settings.OpacityPercent;
         _readControls.Add(() => _settings.Set("Interface", "OpacityPercent", (int)opacityNumericUpDown.Value));
         LoadCheckBox(overrideTempCheckBox, "General", "OverrideTemp", false);
