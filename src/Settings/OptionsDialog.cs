@@ -38,6 +38,7 @@ internal sealed class OptionsDialog : IDisposable {
         Box displayPage = Page(tabs, "Preview Display");
         ConfigureBackendChoice(generalPage);
         Box appearance = Group(generalPage, "Appearance");
+        Check(appearance, "List Folders First", "Interface", "ListFoldersFirst", true);
         SpinButton opacity = Number(appearance, "Window opacity (%)", "Interface", "OpacityPercent", 100, 10, 100, 5);
         opacity.Name = "interfaceOpacityNumericUpDown";
         appearance.PackStart(new Label("100% is opaque. Lower values reveal the desktop. Errors stay opaque. Changes apply on Save.") { Xalign = 0, Wrap = true }, false, false, 0);

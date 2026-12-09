@@ -6,6 +6,7 @@ using System.Security.Cryptography;
 using Mash.GUI.MNXArchiver.Previews;
 using Mash.GUI.MNXArchiver.Settings;
 using MNX;
+using Mash.GUI.MNXArchiver.Icons;
 
 namespace Mash.GUI.MNXArchiver;
 
@@ -38,6 +39,7 @@ public sealed partial class MainForm : MashWin.MWindow {
 
     public MainForm() {
         InitializeComponent();
+        ConfigureActionIcons();
         // Keep the strip as ordinary designer-created content in MWin's panel.
         SetStatusBar(statusBar, statusMessage);
         // Designer resources load before runtime initialization. Keep ownership of
@@ -80,8 +82,9 @@ public sealed partial class MainForm : MashWin.MWindow {
             }
         entryImages.ImageSize = new Size(16, 16);
         entryImages.ColorDepth = ColorDepth.Depth32Bit;
-        entryImages.Images.Add("folder", ReadIcon("folder", 16));
-        entryImages.Images.Add("file", ReadIcon("file", 16));
+        foreach (string name in IconCatalog.Names) {
+            entryImages.Images.Add(name, ReadIcon(name, 16));
+            }
         ConfigureActions();
         ConfigureDragAndDrop();
         ConfigureFileListLayout();
@@ -182,9 +185,16 @@ public sealed partial class MainForm : MashWin.MWindow {
         }
 
     private Image ReadIcon(string name, int size = 32) {
-        using Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream($"Mash.GUI.MNXArchiver.Icons.{size}.{name}.png") ?? throw new InvalidDataException("Missing icon: " + name);
-        using Image source = Image.FromStream(stream);
-        Image image = new Bitmap(source);
+        byte[] pixels = IconCatalog.Application.GetBgra(name, size);
+        Bitmap image = new Bitmap(size, size, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+        System.Drawing.Imaging.BitmapData bitmap = image.LockBits(new Rectangle(0, 0, size, size),
+            System.Drawing.Imaging.ImageLockMode.WriteOnly, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+        try {
+            System.Runtime.InteropServices.Marshal.Copy(pixels, 0, bitmap.Scan0, pixels.Length);
+            }
+        finally {
+            image.UnlockBits(bitmap);
+            }
         _ownedIcons.Add(image);
         return image;
         }
@@ -480,17 +490,22 @@ public sealed partial class MainForm : MashWin.MWindow {
         fileList.BeginUpdate();
         fileList.Items.Clear();
         foreach (ArchiveBrowser.Entry entry in entries) {
-            ListViewItem item = new ListViewItem(entry.Name, entry.IsDirectory ? "folder" : "file") { Tag = entry.Id };
+            string icon = FileTypeIcons.Classify(entry.Name, entry.IsDirectory, PluginCatalog.Installed.VideoProviderFor(entry.Name) is not null);
+            ListViewItem item = new ListViewItem(entry.Name, icon) { Tag = entry.Id };
             item.SubItems.Add(ArchiveBrowser.FileType(entry));
             item.SubItems.Add(entry.IsDirectory ? "" : ArchiveBrowser.HumanSize(entry.Bytes));
             item.SubItems.Add(entry.IsDirectory ? "" : (_browser.Compressed ? "C" : "") + (_browser.Encrypted ? "E" : ""));
             item.SubItems.Add(entry.IsDirectory ? "" : entry.Bytes.ToString("N0", CultureInfo.InvariantCulture));
             item.SubItems.Add(entry.IsDirectory || _pluginArchive is not null ? "" : ArchiveBrowser.HumanChunks(entry.Chunks));
-            item.SubItems.Add(entry.CreatedUtc == DateTime.MinValue ? "" : entry.CreatedUtc.ToLocalTime().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
+            item.SubItems.Add(entry.CreatedUtc == DateTime.MinValue ? "" : entry.CreatedUtc.ToLocalTime().ToString("MM-dd-yyyy", CultureInfo.InvariantCulture));
             if (search.Length > 0) {
                 item.ToolTipText = _browser.PathOf(entry.Id);
                 }
             fileList.Items.Add(item);
+            }
+        if (_sortColumn < 0) {
+            fileList.ListViewItemSorter = new EntryComparer(this, 0, false);
+            fileList.Sort();
             }
         fileList.EndUpdate();
         statusMessage.Text = $"{fileList.Items.Count:N0} item(s)" + (search.Length > 0 ? " matching " + search : " in " + currentPath.Text) + (_archive is null ? " · Layout preview" : "");
@@ -600,7 +615,7 @@ public sealed partial class MainForm : MashWin.MWindow {
             ListViewItem right = (ListViewItem)second!;
             ArchiveBrowser.Entry leftEntry = owner._browser.Get((Guid)left.Tag!);
             ArchiveBrowser.Entry rightEntry = owner._browser.Get((Guid)right.Tag!);
-            if (leftEntry.IsDirectory != rightEntry.IsDirectory) {
+            if (owner._settings.ListFoldersFirst && leftEntry.IsDirectory != rightEntry.IsDirectory) {
                 return leftEntry.IsDirectory ? -1 : 1;
                 }
             int result;

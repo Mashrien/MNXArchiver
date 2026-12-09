@@ -42,6 +42,9 @@ public sealed partial class MainWindow {
                     }
                 }
             ApplyWindowAppearance();
+            if (_browser is not null) {
+                ShowFolder(_currentFolder);
+                }
             };
         }
     private void ApplyWindowAppearance() {

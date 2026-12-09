@@ -2,14 +2,10 @@ using Gtk;
 
 namespace Mash.GUI.MNXArchiver.Icons;
 
-/// <summary>Application-owned PNGs. No icon-theme lookup or runtime SVG loader.</summary>
+/// <summary>Cached GTK images created from the shared indexed catalog.</summary>
 internal static class OwnedIcons {
     private static readonly Dictionary<(string Name, int Size), Gdk.Pixbuf> Pixels = new();
-    internal static readonly string[] Names = [
-        "add", "alert", "archive", "compact", "delete", "extract", "extract-plain",
-        "file", "folder", "home", "info", "new", "new-folder", "open",
-        "options", "question", "recheck", "save", "search", "sliders", "test", "up", "warning"
-        ];
+    internal static readonly string[] Names = IconCatalog.Names.ToArray();
     internal static readonly int[] Sizes = [16, 24, 32, 48];
 
     /// <summary>Borrow a cached image; the application owns its lifetime.</summary>
@@ -20,18 +16,10 @@ internal static class OwnedIcons {
         if (Pixels.TryGetValue((name, size), out Gdk.Pixbuf? existing)) {
             return existing;
             }
-        string resource = $"Mash.GUI.MNXArchiver.Icons.{size}.{name}.png";
-        if (name == "archive") {
-            using Stream original = typeof(OwnedIcons).Assembly.GetManifestResourceStream("Mash.GUI.MNXArchiver.archive.png")
-                ?? throw new InvalidDataException("Missing embedded application icon.");
-            using Gdk.Pixbuf archive = new Gdk.Pixbuf(original);
-            Gdk.Pixbuf scaled = archive.ScaleSimple(size, size, Gdk.InterpType.Bilinear);
-            Pixels.Add((name, size), scaled);
-            return scaled;
-            }
-        using Stream stream = typeof(OwnedIcons).Assembly.GetManifestResourceStream(resource)
-            ?? throw new InvalidDataException("Missing embedded MNX icon: " + resource);
-        Gdk.Pixbuf image = new Gdk.Pixbuf(stream);
+        byte[] rgba = IconCatalog.Application.GetRgba(name);
+        using Gdk.Pixbuf original = new Gdk.Pixbuf(Gdk.Colorspace.Rgb, true, 8, IconCatalog.Width, IconCatalog.Width);
+        System.Runtime.InteropServices.Marshal.Copy(rgba, 0, original.Pixels, rgba.Length);
+        Gdk.Pixbuf image = original.ScaleSimple(size, size, Gdk.InterpType.Nearest);
         Pixels.Add((name, size), image);
         return image;
         }

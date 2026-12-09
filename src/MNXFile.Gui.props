@@ -13,6 +13,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="Settings/INI_Config.cs" />
+    <Compile Remove="Icons/IconCatalog.cs;Icons/IconNames.cs;Icons/FileTypeIcons.cs" />
     <ProjectReference Include="../linux/Backends/MNXFile.Backends.csproj" />
     <PackageReference Include="SkiaSharp" Version="3.119.4" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="3.119.4" Condition="$([MSBuild]::IsOSPlatform('Linux'))" />
@@ -23,10 +24,6 @@
     <EmbeddedResource Include="MainWindow.ui" LogicalName="Mash.GUI.MNXArchiver.MainWindow.ui" />
     <EmbeddedResource Include="style.css" LogicalName="Mash.GUI.MNXArchiver.style.css" />
     <EmbeddedResource Include="archive_100x100.png" LogicalName="Mash.GUI.MNXArchiver.archive.png" />
-    <EmbeddedResource Include="Icons/Rendered/16/*.png" LogicalName="Mash.GUI.MNXArchiver.Icons.16.%(Filename)%(Extension)" />
-    <EmbeddedResource Include="Icons/Rendered/24/*.png" LogicalName="Mash.GUI.MNXArchiver.Icons.24.%(Filename)%(Extension)" />
-    <EmbeddedResource Include="Icons/Rendered/32/*.png" LogicalName="Mash.GUI.MNXArchiver.Icons.32.%(Filename)%(Extension)" />
-    <EmbeddedResource Include="Icons/Rendered/48/*.png" LogicalName="Mash.GUI.MNXArchiver.Icons.48.%(Filename)%(Extension)" />
     <EmbeddedResource Include="Icons/LICENSE.txt" LogicalName="Mash.GUI.MNXArchiver.Icons.LICENSE.txt" />
     <None Update="MainWindow.ui" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
     <None Update="style.css" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />

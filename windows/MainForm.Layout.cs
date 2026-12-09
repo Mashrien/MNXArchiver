@@ -15,7 +15,7 @@ public sealed partial class MainForm {
         if (OperatingSystem.IsWindows() && Frame.ShowChrome) {
             usableWidth -= Math.Max(0, Frame.BorderThickness) * 2;
             }
-        int preferredWidth = (int)Math.Round(usableWidth * 0.225);
+        int preferredWidth = (int)Math.Round(usableWidth * 0.25);
         int maximumWidth = browserSplit.Width - browserSplit.SplitterWidth - browserSplit.Panel2MinSize;
         if (maximumWidth >= browserSplit.Panel1MinSize) {
             browserSplit.SplitterDistance = Math.Clamp(preferredWidth, browserSplit.Panel1MinSize, maximumWidth);
